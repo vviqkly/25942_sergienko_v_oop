@@ -22,9 +22,9 @@ public:
     TemperatureSensor();
     TemperatureSensor(std::string factory_id, int set_id, NUMBER temperature);
     TemperatureSensor(const TemperatureSensor& other);
-    TemperatureSensor(TemperatureSensor&& other);
+    TemperatureSensor(TemperatureSensor&& other) noexcept;
     TemperatureSensor& operator=(const TemperatureSensor& other);
-    TemperatureSensor& operator=(TemperatureSensor&& other);
+    TemperatureSensor& operator=(TemperatureSensor&& other) noexcept;
     ~TemperatureSensor();
 
     const std::string& getFactoryId() const;
@@ -75,7 +75,7 @@ NUMBER TemperatureSensor<NUMBER>::normalize_temperature(NUMBER value)
 template<typename NUMBER>
 TemperatureSensor<NUMBER>::TemperatureSensor()
     : factory_id("abc_01"), set_id(0), temperature(0),
-      history(new NUMBER[10]{}), unique_id(++uid)
+    history(new NUMBER[10]{}), unique_id(++uid)
 {
     ++count;
     std::cout << "конструктор по умолчанию, count: " << count << "\n";
@@ -84,8 +84,8 @@ TemperatureSensor<NUMBER>::TemperatureSensor()
 template<typename NUMBER>
 TemperatureSensor<NUMBER>::TemperatureSensor(std::string factory_id, int set_id, NUMBER temperature)
     : factory_id(check_factory_id(factory_id)), set_id(set_id),
-      temperature(normalize_temperature(temperature)),
-      history(new NUMBER[10]{}), unique_id(++uid)
+    temperature(normalize_temperature(temperature)),
+    history(new NUMBER[10]{}), unique_id(++uid)
 {
     ++count;
     std::cout << "инициализирующий конструктор, count: " << count << "\n";
@@ -94,8 +94,8 @@ TemperatureSensor<NUMBER>::TemperatureSensor(std::string factory_id, int set_id,
 template<typename NUMBER>
 TemperatureSensor<NUMBER>::TemperatureSensor(const TemperatureSensor& other)
     : factory_id(other.factory_id), set_id(other.set_id),
-      temperature(other.temperature), history(new NUMBER[10]{}),
-      unique_id(++uid)
+    temperature(other.temperature), history(new NUMBER[10]{}),
+    unique_id(++uid)
 {
     if (other.history != nullptr)
     {
@@ -141,10 +141,10 @@ TemperatureSensor<NUMBER>& TemperatureSensor<NUMBER>::operator=(const Temperatur
 
 // конструктор перемещения
 template<typename NUMBER>
-TemperatureSensor<NUMBER>::TemperatureSensor(TemperatureSensor&& other)
+TemperatureSensor<NUMBER>::TemperatureSensor(TemperatureSensor&& other) noexcept
     : factory_id(other.factory_id), set_id(other.set_id),
-      temperature(other.temperature), history(other.history),
-      unique_id(++uid)
+    temperature(other.temperature), history(other.history),
+    unique_id(++uid)
 {
     other.history = nullptr;
     other.set_id = 0;
@@ -156,7 +156,7 @@ TemperatureSensor<NUMBER>::TemperatureSensor(TemperatureSensor&& other)
 
 // оператор перемещающего присваивания
 template<typename NUMBER>
-TemperatureSensor<NUMBER>& TemperatureSensor<NUMBER>::operator=(TemperatureSensor&& other)
+TemperatureSensor<NUMBER>& TemperatureSensor<NUMBER>::operator=(TemperatureSensor&& other) noexcept
 {
     if (this != &other)
     {
@@ -266,10 +266,10 @@ template<typename NUMBER>
 void TemperatureSensor<NUMBER>::print() const
 {
     std::cout << "class: " << class_name
-              << ", factory_id: " << factory_id
-              << ", set_id: " << set_id
-              << ", unique_id: " << unique_id
-              << ", temperature: " << temperature << " C\n";
+        << ", factory_id: " << factory_id
+        << ", set_id: " << set_id
+        << ", unique_id: " << unique_id
+        << ", temperature: " << temperature << " C\n";
 }
 
 template<typename NUMBER>
