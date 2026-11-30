@@ -1,13 +1,12 @@
-#include <string>
-#include <cmath>
+#pragma once
 #include <iostream>
-#include <stdexcept>
 
 template<typename NUMBER>
 class MedicalSensor
 {
     NUMBER temperature;
-    void normalize_temperature(NUMBER value);
+    static NUMBER normalize_temperature(NUMBER value);
+
 public:
     MedicalSensor();
     MedicalSensor(NUMBER temperature);
@@ -50,5 +49,3 @@ void MedicalSensor<NUMBER>::print() const
 {
     std::cout << "temperature: " << temperature << " C\n";
 }
-
-
