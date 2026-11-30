@@ -1,26 +1,30 @@
+#pragma once
 #include "SoundSensor.cpp"
 #include "TransferSensor.cpp"
 
 template<typename NUMBER>
-class GeneralSensor : protected SoundSensor, protected TransferSensor
+class GeneralSensor : public SoundSensor<NUMBER>, public TransferSensor<NUMBER>
 {
 public:
-	GeneralSensor();
-	GeneralSensor(NUMBER temperature, NUMBER tone, std::string protocol);
-	void print() const;
+    GeneralSensor();
+    GeneralSensor(NUMBER temperature, int tone, std::string protocol);
+    void print() const;
 };
 
 template<typename NUMBER>
-GeneralSensor<NUMBER>::GeneralSensor() : SoundSensor<NUMBER>(), protocol("wire") {
+GeneralSensor<NUMBER>::GeneralSensor() :
+    MedicalSensor<NUMBER>(), SoundSensor<NUMBER>(), TransferSensor<NUMBER>() {
 }
 
 template<typename NUMBER>
-GeneralSensor<NUMBER>::GeneralSensor(NUMBER temperature, NUMBER tone, std::string protocol) :
-	SoundSensor<NUMBER>(temperature, tone), TransferSensor<NUMBER>(temperature, protocol) {
+GeneralSensor<NUMBER>::GeneralSensor(NUMBER temperature, int tone, std::string protocol) :
+    MedicalSensor<NUMBER>(temperature), SoundSensor<NUMBER>(temperature, tone), TransferSensor<NUMBER>(temperature, protocol) {
 }
 
 template<typename NUMBER>
 void GeneralSensor<NUMBER>::print() const
 {
-	std::cout << "temperature: " << temperature << "tone: " << tone << "protocol: " << protocol << "\n";
+    MedicalSensor<NUMBER>::print();
+    SoundSensor<NUMBER>::beep();
+    TransferSensor<NUMBER>::print_protocol();
 }
