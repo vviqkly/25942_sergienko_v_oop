@@ -142,7 +142,7 @@ TemperatureSensor<NUMBER>& TemperatureSensor<NUMBER>::operator=(const Temperatur
 // конструктор перемещения
 template<typename NUMBER>
 TemperatureSensor<NUMBER>::TemperatureSensor(TemperatureSensor&& other) noexcept
-    : factory_id(other.factory_id), set_id(other.set_id),
+    : factory_id(std::move(other.factory_id)), set_id(other.set_id),
     temperature(other.temperature), history(other.history),
     unique_id(++uid)
 {
