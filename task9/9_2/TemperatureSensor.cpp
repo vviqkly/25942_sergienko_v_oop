@@ -25,6 +25,25 @@ public:
 };
 
 template<typename NUMBER>
+void Calibrator::set_zero_offset(TemperatureSensor<NUMBER>& sensor, NUMBER offset)
+{
+    sensor.zero_offset = offset;
+}
+
+template<typename NUMBER>
+void Calibrator::reset_zero_offset(TemperatureSensor<NUMBER>& sensor)
+{
+    sensor.zero_offset = 0;
+}
+
+template<typename NUMBER>
+void Calibrator::print_temperature(const TemperatureSensor<NUMBER>& sensor)
+{
+    std::cout << "Температура: " << sensor.getTemperature() << " C\n";
+}
+
+
+template<typename NUMBER>
 class TemperatureSensor {
     std::string factory_id;
     int set_id;
@@ -39,9 +58,6 @@ class TemperatureSensor {
 
     static std::string check_factory_id(const std::string& value);
     static NUMBER normalize_temperature(NUMBER value);
-
-    friend void calibrate_zero<NUMBER>(TemperatureSensor<NUMBER>& sensor, NUMBER offset);
-    friend class Manufacturer;
 
     // 
     friend void Calibrator::set_zero_offset<NUMBER>(TemperatureSensor<NUMBER>& sensor, NUMBER offset);
