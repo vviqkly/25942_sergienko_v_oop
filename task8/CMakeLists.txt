@@ -8,5 +8,5 @@ option(BUILD_TESTS "build googletest tests" OFF)
 
 IF(BUILD_TESTS)
 	enable_testing()
-	ass_subdirectore(tests)
+	add_subdirectory(tests)
 endif()
