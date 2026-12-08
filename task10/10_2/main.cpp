@@ -6,12 +6,12 @@ int main()
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
 
-    WirelessMedicalSensor<double> a("wireless_001", 1, 36.678);
+    WirelessMedicalSensor a("wireless_001", 1, 36.678);
     a.send_T();
-    
-    //10_3
+
+    // 10.3
     a.beep();
-    
+
     double temperature;
     while (true)
     {
@@ -20,7 +20,7 @@ int main()
 
         try
         {
-            WirelessMedicalSensor<double> b("wireless_002", 2, temperature);
+            WirelessMedicalSensor b("wireless_002", 2, temperature);
             b.send_T();
             break;
         }
