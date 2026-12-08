@@ -3,13 +3,13 @@
 #include <iostream>
 #include <stdexcept>
 
-template<typename NUMBER>
-class TemperatureSensor {
+class TemperatureSensor
+{
 protected:
     std::string factory_id;
     int set_id;
-    NUMBER temperature;
-    NUMBER* history;
+    double temperature;
+    double* history;
 
     const int unique_id;
     static int count;
@@ -17,43 +17,39 @@ protected:
     static const std::string class_name;
 
     static std::string check_factory_id(const std::string& value);
-    static NUMBER normalize_temperature(NUMBER value);
+    static double normalize_temperature(double value);
 
 public:
     TemperatureSensor();
-    TemperatureSensor(std::string factory_id, int set_id, NUMBER temperature);
+    TemperatureSensor(std::string factory_id, int set_id, double temperature);
     TemperatureSensor(const TemperatureSensor& other);
-    TemperatureSensor(TemperatureSensor&& other);
+    TemperatureSensor(TemperatureSensor&& other) noexcept;
     TemperatureSensor& operator=(const TemperatureSensor& other);
-    TemperatureSensor& operator=(TemperatureSensor&& other);
+    TemperatureSensor& operator=(TemperatureSensor&& other) noexcept;
     virtual ~TemperatureSensor();
 
     const std::string& getFactoryId() const;
     int getSetId() const;
-    NUMBER getTemperature() const;
-    NUMBER getHistory(int index) const;
+    double getTemperature() const;
+    double getHistory(int index) const;
     int getUniqueId() const;
 
     static int getCount();
     static const std::string& getClassName();
 
     void setSetId(int value);
-    virtual void setTemperature(NUMBER value);
+    virtual void setTemperature(double value);
     void print() const;
     static void print_count();
 };
 
-template<typename NUMBER>
-int TemperatureSensor<NUMBER>::count = 0;
+int TemperatureSensor::count = 0;
 
-template<typename NUMBER>
-int TemperatureSensor<NUMBER>::uid = 0;
+int TemperatureSensor::uid = 0;
 
-template<typename NUMBER>
-const std::string TemperatureSensor<NUMBER>::class_name = "Temperature sensor";
+const std::string TemperatureSensor::class_name = "Temperature sensor";
 
-template<typename NUMBER>
-std::string TemperatureSensor<NUMBER>::check_factory_id(const std::string& value)
+std::string TemperatureSensor::check_factory_id(const std::string& value)
 {
     if (value.empty())
     {
@@ -62,8 +58,7 @@ std::string TemperatureSensor<NUMBER>::check_factory_id(const std::string& value
     return value;
 }
 
-template<typename NUMBER>
-NUMBER TemperatureSensor<NUMBER>::normalize_temperature(NUMBER value)
+double TemperatureSensor::normalize_temperature(double value)
 {
     if (value < -273 || value > 1000)
     {
@@ -72,31 +67,20 @@ NUMBER TemperatureSensor<NUMBER>::normalize_temperature(NUMBER value)
     return value;
 }
 
-template<typename NUMBER>
-TemperatureSensor<NUMBER>::TemperatureSensor()
-    : factory_id("abc_01"), set_id(0), temperature(0),
-    history(new NUMBER[10]{}), unique_id(++uid)
-{
+TemperatureSensor::TemperatureSensor() : factory_id("abc_01"), set_id(0), temperature(0),
+      history(new double[10]{}), unique_id(++uid) {
     ++count;
     std::cout << "конструктор по умолчанию, count: " << count << "\n";
 }
 
-template<typename NUMBER>
-TemperatureSensor<NUMBER>::TemperatureSensor(std::string factory_id, int set_id, NUMBER temperature)
-    : factory_id(check_factory_id(factory_id)), set_id(set_id),
-    temperature(normalize_temperature(temperature)),
-    history(new NUMBER[10]{}), unique_id(++uid)
-{
+TemperatureSensor::TemperatureSensor(std::string factory_id, int set_id, double temperature) : factory_id(check_factory_id(factory_id)), 
+      set_id(set_id), temperature(normalize_temperature(temperature)), history(new double[10]{}), unique_id(++uid) {
     ++count;
     std::cout << "инициализирующий конструктор, count: " << count << "\n";
 }
 
-template<typename NUMBER>
-TemperatureSensor<NUMBER>::TemperatureSensor(const TemperatureSensor& other)
-    : factory_id(other.factory_id), set_id(other.set_id),
-    temperature(other.temperature), history(new NUMBER[10]{}),
-    unique_id(++uid)
-{
+TemperatureSensor::TemperatureSensor(const TemperatureSensor& other) : factory_id(other.factory_id), set_id(other.set_id),
+      temperature(other.temperature), history(new double[10]{}), unique_id(++uid) {
     if (other.history != nullptr)
     {
         for (int i = 0; i < 10; ++i)
@@ -109,14 +93,13 @@ TemperatureSensor<NUMBER>::TemperatureSensor(const TemperatureSensor& other)
     std::cout << "конструктор копирования, count: " << count << "\n";
 }
 
-template<typename NUMBER>
-TemperatureSensor<NUMBER>& TemperatureSensor<NUMBER>::operator=(const TemperatureSensor& other)
+TemperatureSensor& TemperatureSensor::operator=(const TemperatureSensor& other)
 {
     if (this != &other)
     {
         if (history == nullptr)
         {
-            history = new NUMBER[10]{};
+            history = new double[10]{};
         }
 
         set_id = other.set_id;
@@ -140,12 +123,8 @@ TemperatureSensor<NUMBER>& TemperatureSensor<NUMBER>::operator=(const Temperatur
 }
 
 // конструктор перемещения
-template<typename NUMBER>
-TemperatureSensor<NUMBER>::TemperatureSensor(TemperatureSensor&& other)
-    : factory_id(other.factory_id), set_id(other.set_id),
-    temperature(other.temperature), history(other.history),
-    unique_id(++uid)
-{
+TemperatureSensor::TemperatureSensor(TemperatureSensor&& other) noexcept : factory_id(other.factory_id), set_id(other.set_id),
+      temperature(other.temperature), history(other.history), unique_id(++uid) {
     other.history = nullptr;
     other.set_id = 0;
     other.temperature = 0;
@@ -155,8 +134,7 @@ TemperatureSensor<NUMBER>::TemperatureSensor(TemperatureSensor&& other)
 }
 
 // оператор перемещающего присваивания
-template<typename NUMBER>
-TemperatureSensor<NUMBER>& TemperatureSensor<NUMBER>::operator=(TemperatureSensor&& other)
+TemperatureSensor& TemperatureSensor::operator=(TemperatureSensor&& other) noexcept
 {
     if (this != &other)
     {
@@ -175,8 +153,7 @@ TemperatureSensor<NUMBER>& TemperatureSensor<NUMBER>::operator=(TemperatureSenso
     return *this;
 }
 
-template<typename NUMBER>
-TemperatureSensor<NUMBER>::~TemperatureSensor()
+TemperatureSensor::~TemperatureSensor()
 {
     delete[] history;
     history = nullptr;
@@ -185,26 +162,22 @@ TemperatureSensor<NUMBER>::~TemperatureSensor()
     std::cout << "деструктор, count: " << count << "\n";
 }
 
-template<typename NUMBER>
-const std::string& TemperatureSensor<NUMBER>::getFactoryId() const
+const std::string& TemperatureSensor::getFactoryId() const
 {
     return factory_id;
 }
 
-template<typename NUMBER>
-int TemperatureSensor<NUMBER>::getSetId() const
+int TemperatureSensor::getSetId() const
 {
     return set_id;
 }
 
-template<typename NUMBER>
-NUMBER TemperatureSensor<NUMBER>::getTemperature() const
+double TemperatureSensor::getTemperature() const
 {
     return temperature;
 }
 
-template<typename NUMBER>
-NUMBER TemperatureSensor<NUMBER>::getHistory(int index) const
+double TemperatureSensor::getHistory(int index) const
 {
     if (index < 0 || index >= 10)
     {
@@ -213,44 +186,39 @@ NUMBER TemperatureSensor<NUMBER>::getHistory(int index) const
 
     if (history == nullptr)
     {
-        return NUMBER{};
+        return 0;
     }
 
     return history[index];
 }
 
-template<typename NUMBER>
-int TemperatureSensor<NUMBER>::getUniqueId() const
+int TemperatureSensor::getUniqueId() const
 {
     return unique_id;
 }
 
-template<typename NUMBER>
-int TemperatureSensor<NUMBER>::getCount()
+int TemperatureSensor::getCount()
 {
     return count;
 }
 
-template<typename NUMBER>
-const std::string& TemperatureSensor<NUMBER>::getClassName()
+const std::string& TemperatureSensor::getClassName()
 {
     return class_name;
 }
 
-template<typename NUMBER>
-void TemperatureSensor<NUMBER>::setSetId(int value)
+void TemperatureSensor::setSetId(int value)
 {
     set_id = value;
 }
 
-template<typename NUMBER>
-void TemperatureSensor<NUMBER>::setTemperature(NUMBER value)
+void TemperatureSensor::setTemperature(double value)
 {
-    const NUMBER new_temperature = normalize_temperature(value);
+    const double new_temperature = normalize_temperature(value);
 
     if (history == nullptr)
     {
-        history = new NUMBER[10]{};
+        history = new double[10]{};
     }
 
     for (int i = 9; i > 0; --i)
@@ -262,40 +230,29 @@ void TemperatureSensor<NUMBER>::setTemperature(NUMBER value)
     temperature = new_temperature;
 }
 
-template<typename NUMBER>
-void TemperatureSensor<NUMBER>::print() const
+void TemperatureSensor::print() const
 {
-    std::cout << "class: " << class_name
-        << ", factory_id: " << factory_id
-        << ", set_id: " << set_id
-        << ", unique_id: " << unique_id
-        << ", temperature: " << temperature << " C\n";
+    std::cout << "class: " << class_name << ", factory_id: " << factory_id << ", set_id: " << set_id 
+        << ", unique_id: " << unique_id  << ", temperature: " << temperature << " C\n";
 }
 
-template<typename NUMBER>
-void TemperatureSensor<NUMBER>::print_count()
+void TemperatureSensor::print_count()
 {
     std::cout << "count: " << count << "\n";
 }
 
-template<typename NUMBER>
-std::ostream& operator<<(std::ostream& out, const TemperatureSensor<NUMBER>& sensor)
+std::ostream& operator<<(std::ostream& out, const TemperatureSensor& sensor)
 {
-    out << "class: " << TemperatureSensor<NUMBER>::getClassName()
-        << ", count: " << TemperatureSensor<NUMBER>::getCount()
-        << ", factory_id: " << sensor.getFactoryId()
-        << ", set_id: " << sensor.getSetId()
-        << ", unique_id: " << sensor.getUniqueId()
-        << ", temperature: " << sensor.getTemperature() << " C";
-
+    out << "class: " << TemperatureSensor::getClassName() << ", count: " << TemperatureSensor::getCount()
+        << ", factory_id: " << sensor.getFactoryId() << ", set_id: " << sensor.getSetId()
+        << ", unique_id: " << sensor.getUniqueId()  << ", temperature: " << sensor.getTemperature() << " C";
     return out;
 }
 
-template<typename NUMBER>
-std::istream& operator>>(std::istream& in, TemperatureSensor<NUMBER>& sensor)
+std::istream& operator>>(std::istream& in, TemperatureSensor& sensor)
 {
     int set_id;
-    NUMBER temperature;
+    double temperature;
 
     if (in >> set_id >> temperature)
     {
