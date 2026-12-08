@@ -1,56 +1,44 @@
 #include "TemperatureSensor.cpp"
 
-template <typename NUMBER>
-class MedicalSensor : protected TemperatureSensor<NUMBER>
+class MedicalSensor : protected TemperatureSensor
 {
-    NUMBER precision;
-    NUMBER check_temperature(NUMBER value);
-
+    double precision;
+    static double check_temperature(double value);
 public:
-    using TemperatureSensor<NUMBER>::print;
-    using TemperatureSensor<NUMBER>::getTemperature;
+    using TemperatureSensor::print;
+    using TemperatureSensor::getTemperature;
 
     void beep() const;
-    MedicalSensor(std::string factory_id, int set_id, NUMBER temperature);
-    void setTemperature(NUMBER value);
-    NUMBER getPrecision() const;
+    MedicalSensor(std::string factory_id, int set_id, double temperature);
+    void setTemperature(double value);
+    double getPrecision() const;
 };
 
-template <typename NUMBER>
-NUMBER MedicalSensor<NUMBER>::check_temperature(NUMBER value)
+double MedicalSensor::check_temperature(double value)
 {
-    if (!std::isfinite(static_cast<double>(value)) ||
-        value < 34.0 || value > 42.0)
+    if (value < 34.0 || value > 42.0)
     {
         throw std::out_of_range("Температура должна быть от 34 до 42");
     }
-
-    return static_cast<NUMBER>(std::round(value * 100) / 100);
+    return std::round(value * 100) / 100;
 }
 
-template <typename NUMBER>
-void MedicalSensor<NUMBER>::beep() const
+void MedicalSensor::beep() const
 {
     std::cout << "измерения окончены\n";
 }
 
-template <typename NUMBER>
-MedicalSensor<NUMBER>::MedicalSensor(
-    std::string factory_id, int set_id, NUMBER temperature)
-    : TemperatureSensor<NUMBER>(factory_id, set_id, check_temperature(temperature)),
-      precision(0.01)
-{
+MedicalSensor::MedicalSensor(std::string factory_id, int set_id, double temperature)
+    : TemperatureSensor(factory_id, set_id, check_temperature(temperature)), precision(0.01) {
 }
 
-template <typename NUMBER>
-void MedicalSensor<NUMBER>::setTemperature(NUMBER value)
+void MedicalSensor::setTemperature(double value)
 {
-    TemperatureSensor<NUMBER>::setTemperature(check_temperature(value));
+    TemperatureSensor::setTemperature(check_temperature(value));
     beep();
 }
 
-template <typename NUMBER>
-NUMBER MedicalSensor<NUMBER>::getPrecision() const
+double MedicalSensor::getPrecision() const
 {
     return precision;
 }
