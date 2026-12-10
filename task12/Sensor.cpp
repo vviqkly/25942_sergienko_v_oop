@@ -1,11 +1,19 @@
+/**
+ * \file
+ * \brief Абстрактный класс базововых термометров
+ */
 #pragma once
 
+ /**
+  * \brief Общий класс всех термометров
+  * \details содержит конструктор, виртуальный деструктор и метод для вывода температуры, который реализуется в каждом наследнике
+  */
 class Sensor
 {
 public:
-	Sensor();
-	virtual ~Sensor();
-	virtual void show_temperature() const = 0;
+	Sensor();  ///< конструктор по умолчанию
+	virtual ~Sensor(); ///< деструктор
+	virtual void show_temperature() const = 0; ///< виртуальный метод для вывода температуры
 };
 
 Sensor::Sensor() {
